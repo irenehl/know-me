@@ -40,6 +40,7 @@ flowchart TB
 | `apps/web`            | Next.js dashboard — timeline, charts, extraction review |
 | `apps/mobile`         | Expo app — camera capture and upload                    |
 | `services/extraction` | FastAPI + workers — OCR, parsing, normalization         |
+| `database`            | Postgres migrations, seed data, tenant contract         |
 | `docs/`               | Architecture, privacy, and operational notes            |
 
 A dedicated API package may be added later (`services/api`) if the HTTP surface grows beyond extraction concerns.
@@ -60,13 +61,13 @@ A dedicated API package may be added later (`services/api`) if the HTTP surface 
 
 ## Local infrastructure
 
-`docker-compose.yml` provides PostgreSQL and Redis for development. Object storage (S3-compatible) is configured via environment variables when needed.
+`docker-compose.yml` provides PostgreSQL and Redis for development. `database/` contains the initial schema and biomarker seed data. Object storage (S3-compatible) is configured via environment variables when needed.
 
 ## Tenant and privacy foundation
 
 Auth, profile ownership, storage paths, worker jobs, and database access must be designed as tenant-aware from the first data-model implementation. Even before a public beta, tests should prove that one user cannot read or mutate another user's reports, extraction artifacts, or biomarker results.
 
-Prefer database-enforced isolation where practical, but do not rely on a vague "RLS later" milestone. The API and worker layers should pass tenant context explicitly and avoid shared logs that include raw OCR text, lab values, patient names, or storage URLs.
+Prefer database-enforced isolation where practical, but do not rely on a vague "RLS later" milestone. The initial schema uses `app.current_user_id()` in RLS policies; API and worker transactions must set that value from the authenticated user before touching PHI-bearing rows. The API and worker layers should pass tenant context explicitly and avoid shared logs that include raw OCR text, lab values, patient names, or storage URLs.
 
 ## Build sequence (from product plan)
 

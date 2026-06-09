@@ -17,6 +17,7 @@ know-me processes **protected health information (PHI)** and personally identifi
 - Use synthetic or redacted fixtures in tests.
 - Keep `.env` local; reference `.env.example` for variable names only.
 - Do not log raw OCR text or biomarker values in shared logging systems during early development.
+- Set tenant context (`app.current_user_id`) before database reads/writes to PHI-bearing tables; RLS policies depend on it.
 
 ## Compliance context (not legal advice)
 
