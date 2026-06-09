@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build and generated output
+dist/
+build/
+.next/
+out/
+.expo/
+*.tsbuildinfo
+
+# Python environments and caches
+.venv/
+.uv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+__pycache__/
+
+# Cursor project planning metadata
+.cursor/
+
+# Local files that may contain PHI or secrets
+.env
+.env.*
+uploads/
+tmp/
+secrets/

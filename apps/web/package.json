@@ -1,0 +1,17 @@
+{
+  "name": "@know-me/web",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Next.js web dashboard for know-me (placeholder)",
+  "scripts": {
+    "dev": "echo \"Next.js app not scaffolded yet. Run initial Next.js setup when ready.\" && exit 1",
+    "build": "echo \"No build yet — placeholder package.\" && exit 0",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.15.21",
+    "typescript": "^5.8.3"
+  }
+}
